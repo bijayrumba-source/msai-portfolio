@@ -216,7 +216,9 @@ async function handleChat(request, env) {
   );
 
   if (!geminiResp.ok) {
-    // Rule: when the daily free limit is reached, the visitor sees a plain message.
+    if (geminiResp.status === 503) {
+      return chatReply(200, "Bijay's assistant is busy right now. Please send your message again.");
+    }
     if (geminiResp.status === 429) {
       return chatReply(200, "The daily request limit for this assistant has been reached. Please try again tomorrow.");
     }
